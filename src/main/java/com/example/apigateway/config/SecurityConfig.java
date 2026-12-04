@@ -65,15 +65,31 @@ public class SecurityConfig {
                                     "/api/v1/resources/**",
                                     "/api/ai-resources/**",
                                     "/api/v1/activities/**",
+                                    "/api/v1/progress/**",
                                     "/api/v1/enrollments/**",
                                     "/api/v1/preferences/**",
-                                    "/api/v1/subscriptions/**"
+                                    "/api/v1/subscriptions/**",
+                                    "/api/v1/recommendations/**",
+                                    "/api/answer-analysis/**",
+                                    "/api/v1/answer-analysis/**"
                             ).permitAll();
                         }
 
                         // BACKOFFICE BFF (Admin & Content Creator)
                         auth.requestMatchers("/api/v1/backoffice/**")
                                 .hasAnyRole("ADMIN", "CONTENT_CREATOR");
+
+                        // PROGRESS TRACKING
+                        auth.requestMatchers("/api/v1/progress/**")
+                                .hasAnyRole("ADMIN", "CONTENT_CREATOR", "STUDENT");
+
+                        // ANSWER ANALYSIS
+                        auth.requestMatchers("/api/answer-analysis/**", "/api/v1/answer-analysis/**")
+                                .hasAnyRole("ADMIN", "CONTENT_CREATOR", "STUDENT");
+
+                        // PERSONALIZED RECOMMENDATIONS
+                        auth.requestMatchers("/api/v1/recommendations/**")
+                                .hasAnyRole("ADMIN", "CONTENT_CREATOR", "STUDENT");
 
                         // ENROLLMENTS
                         auth.requestMatchers("/api/v1/enrollments/**", "/api/v1/preferences/**", "/api/v1/subscriptions/**")
